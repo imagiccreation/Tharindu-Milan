@@ -4,14 +4,8 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen overflow-x-hidden px-6 md:px-16"
+      className="relative overflow-x-hidden px-6 pt-[76px] md:min-h-screen md:px-16"
     >
-      {/* Navbar */}
-      <section
-        id="home"
-        className="relative min-h-screen overflow-x-hidden px-6 pt-[76px] md:px-16"
-        >
-
       <div className="mx-auto grid max-w-6xl items-center gap-14 py-16 md:min-h-[80vh] md:grid-cols-12 md:py-0">
         {/* Text */}
         <div className="md:col-span-7">
@@ -20,21 +14,23 @@ export default function Hero() {
           </p>
 
           <h1
-            className="fade-up font-serif-display mt-6 text-5xl font-semibold leading-[1.1] md:text-7xl"
+            className="fade-up font-serif-display mt-6 text-4xl font-semibold leading-[1.1] sm:text-5xl md:text-7xl"
             style={{ animationDelay: "0.1s" }}
           >
             Understanding{" "}
-            <em className="text-[var(--accent)]">people</em> and the
-            society we live in.
+            <em className="text-[var(--accent)]">people</em> and the society
+            we live in.
           </h1>
 
           <p
-            className="fade-up mt-8 max-w-xl text-lg leading-relaxed text-[var(--muted)]"
+            className="fade-up mt-8 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg"
             style={{ animationDelay: "0.2s" }}
           >
             I&apos;m{" "}
-            <strong className="font-medium text-[var(--ink)]">Tharindu Milan</strong>,
-            a Bachelor of Arts Honours in Sociology graduate from the
+            <strong className="font-medium text-[var(--ink)]">
+              Tharindu Milan
+            </strong>
+            , a Bachelor of Arts Honours in Sociology graduate from the
             University of Sri Jayewardenepura. I study how people live, work
             and relate to one another, and I enjoy turning what I learn into
             clear, useful research.
@@ -46,16 +42,10 @@ export default function Hero() {
           >
             <a
               href="#research"
-              className="rounded-sm bg-[var(--accent)] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#244a3f]"
+              className="rounded-sm bg-[var(--accent)] px-7 py-3 text-sm font-medium text-[#faf7f2] transition hover:bg-[#244a3f]"
             >
               Read my research
             </a>
-            {/*<a
-              href="#education"
-              className="text-sm font-medium  decoration-2 underline-offset-8 transition hover:decoration-[var(--accent)]"
-            >
-              View education →
-            </a>*/}
           </div>
         </div>
 
@@ -70,10 +60,10 @@ export default function Hero() {
           {/* Card */}
           <div className="relative overflow-hidden rounded-[12px] bg-[var(--accent)] p-5 sm:p-7">
             <div className="flex items-center gap-4">
-              <span className="text-[10px] font-semibold tracking-[2px] text-white/70">
+              <span className="text-[10px] font-semibold tracking-[2px] text-[#faf7f2]/70">
                 PROFILE
               </span>
-              <span className="h-px flex-1 bg-white/20" />
+              <span className="h-px flex-1 bg-[#faf7f2]/20" />
             </div>
 
             <div className="relative mt-6 aspect-[4/4.4] w-full overflow-hidden rounded-md bg-[#ece6da]">
@@ -86,8 +76,6 @@ export default function Hero() {
                 className="object-cover object-center"
               />
             </div>
-
-            
           </div>
 
           {/* Floating tag */}
@@ -101,7 +89,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-    </section>
     </section>
   );
 }

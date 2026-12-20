@@ -2,11 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import {
-  FaBars,
-  FaXmark,
-  FaArrowUpRightFromSquare,
-} from "react-icons/fa6";
+import { FaBars, FaXmark } from "react-icons/fa6";
 
 const navLinks = [
   { label: "Research", href: "#research" },
@@ -22,7 +18,7 @@ export default function Navbar() {
     <header className="fixed left-0 top-0 z-50 w-full border-b border-[var(--line)] bg-[#faf7f2]/90 px-6 backdrop-blur-xl md:px-16">
       <nav className="mx-auto flex h-[76px] max-w-6xl items-center justify-between">
         {/* Signature */}
-        <a href="#home" className="flex flex-col">
+        <a href="#home" className="flex items-center">
           <Image
             src="/image/milan-sig.png"
             alt="Tharindu Milan signature"
@@ -30,9 +26,8 @@ export default function Navbar() {
             height={100}
             priority
             unoptimized
-            className="h-20 w-auto object-contain object-left"
+            className="h-12 w-auto object-contain object-left sm:h-14 lg:h-16"
           />
-          
         </a>
 
         {/* Desktop links */}
@@ -48,13 +43,12 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Contact button */}
+        {/* Desktop contact button */}
         <a
           href="#contact"
-          className="rounded-sm bg-[var(--accent)] px-7 py-3 text-sm font-medium text-[#faf7f2] transition hover:bg-[#244a3f]"
+          className="hidden rounded-sm bg-[var(--accent)] px-7 py-3 text-sm font-medium text-[#faf7f2] transition hover:bg-[#244a3f] lg:inline-flex"
         >
           Get in touch
-          
         </a>
 
         {/* Mobile menu button */}
@@ -63,7 +57,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="rounded-md p-2 text-[var(--ink)] transition hover:bg-black/5 lg:hidden"
+          className="-mr-2 rounded-md p-2 text-[var(--ink)] transition hover:bg-black/5 lg:hidden"
         >
           {menuOpen ? <FaXmark size={22} /> : <FaBars size={22} />}
         </button>
@@ -71,14 +65,14 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="border-t border-[var(--line)] py-5 lg:hidden">
-          <div className="flex flex-col gap-5">
+        <div className="border-t border-[var(--line)] pb-6 pt-2 lg:hidden">
+          <div className="mx-auto flex max-w-6xl flex-col">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-sm font-medium text-[var(--muted)] transition hover:text-[var(--ink)]"
+                className="border-b border-[var(--line)] py-4 text-base font-medium text-[var(--ink)] transition hover:text-[var(--accent)]"
               >
                 {link.label}
               </a>
@@ -87,10 +81,9 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2 text-sm font-semibold text-[var(--accent)]"
+              className="mt-6 block rounded-sm bg-[var(--accent)] py-3.5 text-center text-sm font-medium text-[#faf7f2] transition hover:bg-[#244a3f]"
             >
               Get in touch
-              <FaArrowUpRightFromSquare size={12} />
             </a>
           </div>
         </div>
